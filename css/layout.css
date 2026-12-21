@@ -289,6 +289,50 @@ body {
 .dlg-actions:empty { display: none; }
 .is-title ~ .dlg-actions { justify-content: center; }
 
+/* ---------------- 종점 엔딩 연출 ----------------
+   is-solo   : 카드 판과 이전 대사 기록을 부드럽게 숨기고, 지금 대사만 객차 풍경 위에 크게
+   is-finale : 마지막 클릭 뒤 화면을 천천히 어둡게 하며 엔딩 제목을 띄움 (game.js가 #app에 붙임) */
+.table { max-height: 900px; transition: opacity 1.2s ease, max-height 1.4s ease .3s, padding 1.4s ease .3s, visibility 0s linear 0s; }
+.scene { transition: flex-grow 1.4s ease .3s; }
+.dialogue { transition: background-color 1.2s ease, border-color 1.2s ease; }
+.dlg-history { max-height: 20em; overflow: hidden; transition: opacity .9s ease, max-height 1.2s ease; }
+
+#app.is-solo .table {
+  opacity: 0; visibility: hidden; pointer-events: none;
+  max-height: 0; padding-top: 0; padding-bottom: 0; border-top-width: 0; overflow: hidden;   /* 빈자리도 접어서 객차가 화면을 채우게 */
+  transition: opacity 1.2s ease, max-height 1.4s ease .3s, padding 1.4s ease .3s, visibility 0s linear 1.7s;
+}
+#app.is-solo .scene { flex-grow: 1; }
+#app.is-solo .dialogue { margin-top: auto; margin-bottom: auto; }   /* 단독 대사는 객차 가운데쯤 */
+#app.is-solo .dlg-history { opacity: 0; max-height: 0; }
+#app.is-solo .dialogue { background-color: transparent; border-color: transparent; backdrop-filter: none; }
+#app.is-solo .dlg-actions { justify-content: center; }
+
+.is-solo-line { text-align: center; padding: .4rem 0; }
+.is-solo-line .dlg-speaker { display: none; }               /* 문장만 단독으로 */
+.is-solo-line .dlg-text,
+.voice-phone.is-solo-line .dlg-text {
+  font-family: var(--font-story); font-weight: var(--line-weight);
+  font-size: var(--solo-size); line-height: 1.55;
+  color: var(--line-ink);                                      /* 따뜻한 아이보리 (전화 목소리 색 대신) */
+  text-shadow: 0 2px 14px rgba(12, 8, 34, .85), 0 0 2px rgba(12, 8, 34, .6);   /* 풍경 위에서도 또렷하게 */
+}
+.dlg-line.is-solo-line.appear { animation: solo-in .9s ease-out; }
+@keyframes solo-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.veil {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: var(--veil); opacity: 0;
+}
+#app.is-finale .veil { animation: veil-in var(--veil-sec) ease-in-out forwards; }
+@keyframes veil-in { to { opacity: 1; } }
+#app.is-finale .dialogue { z-index: 4; }
+#app.is-finale .dlg-line.is-title { animation: finale-in 2.2s ease-out 1.4s both; }
+#app.is-finale .dlg-extra,
+#app.is-finale .dlg-actions { animation: finale-in 1.8s ease-out 3.2s both; }
+@keyframes finale-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.ending-epilogue { margin: .2rem auto 1rem; max-width: 34em; text-align: center; color: var(--history-ink); font-family: var(--font-story); line-height: var(--line-height); }
+
 /* 단서 */
 .clues { margin-top: .8rem; padding-top: .7rem; border-top: 1px dashed rgba(255, 255, 255, .15); }
 .clues-title { font-size: .8rem; color: var(--ink-dim); margin-bottom: .35rem; letter-spacing: .08em; }
@@ -325,7 +369,8 @@ body {
 /* 도입(첫 카드 판 전): 빈 카드 영역의 라벨·빈 자리 표시를 숨겨 객차와 대사에 시선이 가게 함 */
 .table.is-intro .zone-label,
 .table.is-intro .card.is-empty,
-.table.is-intro #btn-refresh { visibility: hidden; }
+.table.is-intro #btn-refresh,
+.table.is-intro .refresh-note { visibility: hidden; }
 /* ---- 배치: 가운데 정렬 ----
    위: 공개 카드·더미·버린 카드·낸 조합 한 줄 (가운데)
    아래: 손패 (가운데), 그 오른쪽 끝에 조합/버리기 버튼
@@ -436,6 +481,22 @@ button.card { cursor: default; }
 .card.is-selected:hover { transform: translateY(-14px); }
 .card.is-discarding { transform: translateY(-12px) rotate(-3deg); outline-color: var(--card-discarding); }
 
+/* ---------------- 공개 카드 교체 (버튼 + 이번 판 1회 / 교체 완료) ---------------- */
+.refresh-row { display: flex; gap: .45rem; align-items: center; white-space: nowrap; }
+.refresh-note { font-size: .72rem; color: var(--accent); opacity: .85; min-width: 5.2em; }   /* 글자가 바뀌어도 폭이 같도록 */
+.refresh-note.is-used { color: var(--ink-dim); opacity: 1; }
+
+/* ---------------- 첫 판 시작 안내 ---------------- */
+.guide-lead { margin: 0 0 1rem; font-size: 1.05rem; }
+.guide-example { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: .8rem; }
+.guide-cards { display: flex; gap: .35rem; --card-w: 52px; --card-h: 76px; }
+.guide-cards .card { cursor: default; }
+.guide-text { font-size: .95rem; }
+.guide-text b { color: var(--accent); }
+.guide-arrow { color: var(--ink-dim); margin: 0 .15em; }
+.guide-note { margin: .4rem 0 .3rem; font-size: .92rem; }
+.guide-more { margin: 0 0 1rem; font-size: .82rem; color: var(--ink-dim); }
+
 /* ---------------- 규칙 창 ---------------- */
 .modal {
   position: fixed; inset: 0; z-index: 10;
@@ -460,6 +521,11 @@ button.card { cursor: default; }
   .table { padding: .6rem .5rem 1rem; --hand-gap: .3rem; --mini-w: 30px; --mini-h: 43px; }
   .card.is-mini { --card-w: 30px; --card-h: 43px; }
   .table-head { margin-bottom: .4rem; }
+  /* 좁은 화면: 교체 줄과 '버린 카드' 라벨을 줄여 위쪽 카드 줄이 3줄로 늘어나지 않게 */
+  .refresh-row { gap: .3rem; }
+  .refresh-row .btn-small { font-size: .72rem; padding: .25em .6em; }
+  .refresh-note { font-size: .66rem; }
+  .zone-discard .zone-label { white-space: normal; max-width: 5.5em; line-height: 1.3; }
   .hand-wrap { margin-top: .4rem; }
   .table-actions { margin-top: .6rem; }
   .hand-wrap { padding-left: .5rem; padding-right: .5rem; }

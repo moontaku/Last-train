@@ -8,7 +8,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   var el = {
-    scene: $('scene'), table: $('table'),
+    app: $('app'), scene: $('scene'), table: $('table'),
     station: $('st-station'), turns: $('st-turns'), meldCount: $('st-melds'),
     history: $('dlg-history'), speaker: $('dlg-speaker'), text: $('dlg-text'), line: $('dlg-line'),
     extra: $('dlg-extra'), actions: $('dlg-actions'),
@@ -18,7 +18,8 @@
     handWrap: document.querySelector('.hand-wrap'),
     btnRefresh: $('btn-refresh'), btnMeld: $('btn-meld'), btnSkip: $('btn-skip'), btnDiscard: $('btn-discard'),
     actionMsg: $('action-msg'),
-    rulesModal: $('rules-modal'), rulesList: $('rules-list'), btnRules: $('btn-rules'), btnRulesOk: $('btn-rules-ok')
+    rulesModal: $('rules-modal'), rulesList: $('rules-list'), btnRules: $('btn-rules'), btnRulesOk: $('btn-rules-ok'),
+    rulesTitle: $('rules-title'), guideBody: $('guide-body'), refreshNote: $('refresh-note')
   };
 
   var state = {
@@ -83,13 +84,19 @@
   }
 
   function showLine(line) {
+    if (window.Voice) window.Voice.stop();   // 이전 줄 음성은 멈추고 BGM 음량을 되돌림
     pushHistory();
     if (line.mood) setMood(line.mood);
     if (line.station) setStation(line.station);
-    el.line.className = 'dlg-line' + (line.speaker ? ' is-speech' : ' is-narration') + (line.voice ? ' voice-' + line.voice : '');
+    // solo: 카드 판·이전 대사를 부드럽게 숨기고 이 줄만 크게 (엔딩이 끝날 때까지 유지)
+    if (line.solo) el.app.classList.add('is-solo');
+    if (typeof line.bgm === 'number' && window.BGM && window.BGM.setLevel) window.BGM.setLevel(line.bgm);
+    el.line.className = 'dlg-line' + (line.speaker ? ' is-speech' : ' is-narration') + (line.voice ? ' voice-' + line.voice : '') + (line.solo ? ' is-solo-line' : '');
     el.speaker.textContent = line.speaker || '';
     el.text.textContent = line.speaker && line.voice !== 'system' ? '“' + line.text + '”' : line.text;
     el.line.classList.remove('appear'); void el.line.offsetWidth; el.line.classList.add('appear');
+    // 대사를 먼저 그린 뒤 음성 재생 (음원 문제와 상관없이 대사는 항상 표시)
+    if (line.audio && window.Voice) window.Voice.play(line.audio);
   }
 
   /** 줄들을 하나씩 보여주고 끝나면 done() */
@@ -120,6 +127,7 @@
   }
 
   function finishStory() {
+    if (window.Voice) window.Voice.stop();
     var done = state.story && state.story.done;
     state.story = null;
     el.actions.innerHTML = '';
@@ -141,6 +149,8 @@
   }
 
   function startGame() {
+    el.app.classList.remove('is-solo', 'is-finale');      // 종점 엔딩 연출 되돌리기
+    if (window.BGM && window.BGM.setLevel) window.BGM.setLevel(1);
     state.r1 = null; state.r2 = null;
     state.round = null; state.roundNo = 0;
     clearDialogue();
@@ -158,7 +168,7 @@
       state.round = new window.Round({ target: cfg.target, maxTurns: cfg.maxTurns });
       state.selected = []; state.discardId = null;
       enterPlay();
-      if (no === 1 && !state.rulesSeen) openRules();
+      if (no === 1 && !state.rulesSeen) openGuide();   // 첫 판 처음에는 짧은 시작 안내
     });
   }
 
@@ -229,11 +239,18 @@
     playLines(ending.lines, function () {
       state.mode = 'ending';
       renderTable();
-      pushHistory();
+      if (ending.finale) el.app.classList.add('is-finale');   // 화면을 천천히 어둡게 하며 제목 표시
+      else pushHistory();
       el.line.className = 'dlg-line is-title';
       el.speaker.textContent = UI.endingLabel;
       el.text.textContent = ending.title;
       renderClues();
+      if (ending.epilogue) {
+        var ep = document.createElement('p');
+        ep.className = 'ending-epilogue';
+        ep.textContent = ending.epilogue;
+        el.extra.insertBefore(ep, el.extra.firstChild);
+      }
       el.actions.innerHTML = '';
       el.actions.appendChild(button(UI.restart, 'btn-primary', startGame));
     });
@@ -428,7 +445,10 @@
     }
     el.btnRefresh.hidden = !r;
     el.btnRefresh.disabled = !(playing && phase === 'draw' && r.canRefresh());
-    el.btnRefresh.textContent = r && r.refreshUsed ? UI.refreshUsed : UI.refresh;
+    el.btnRefresh.textContent = UI.refresh;
+    el.refreshNote.hidden = !r;
+    el.refreshNote.textContent = r && r.refreshUsed ? UI.refreshUsed : UI.refreshNote;
+    el.refreshNote.classList.toggle('is-used', !!(r && r.refreshUsed));
 
     // 더미
     el.stock.innerHTML = '';
@@ -514,7 +534,37 @@
   /* ------------------------------------------------------------ 규칙 창 */
 
   function openRules() {
+    el.rulesTitle.textContent = UI.rulesTitle;
+    el.guideBody.hidden = true;
+    el.rulesList.hidden = false;
+    el.btnRulesOk.textContent = UI.rulesOk;
     el.rulesList.innerHTML = S.rules.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+    el.rulesModal.hidden = false;
+    el.btnRulesOk.focus();
+  }
+
+  // 첫 판 시작 안내: 짧은 설명 + 실제 카드 모양의 조합 예시
+  function exampleCards(ids) {
+    return ids.map(function (id) {
+      var c = window.Cards.makeCard(id[0], Number(id.slice(1)));
+      return '<span class="card suit-' + window.Cards.suitInfo(c.suit).color + '">' + window.Cards.faceHTML(c) + '</span>';
+    }).join('');
+  }
+
+  function openGuide() {
+    var G = S.guide;
+    el.rulesTitle.textContent = G.title;
+    el.rulesList.hidden = true;
+    el.guideBody.hidden = false;
+    el.guideBody.innerHTML =
+      '<p class="guide-lead">' + G.lead + '</p>' +
+      G.examples.map(function (ex) {
+        return '<div class="guide-example"><div class="guide-cards">' + exampleCards(ex.cards) + '</div>' +
+          '<div class="guide-text">' + ex.text + ' <span class="guide-arrow">→</span> <b>' + ex.result + '</b></div></div>';
+      }).join('') +
+      '<p class="guide-note">' + G.note + '</p>' +
+      '<p class="guide-more">' + G.more + '</p>';
+    el.btnRulesOk.textContent = G.ok;
     el.rulesModal.hidden = false;
     el.btnRulesOk.focus();
   }

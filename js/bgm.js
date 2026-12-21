@@ -17,6 +17,9 @@
   var SRC = 'assets/audio/last-train-bgm-train-v2.wav';
   var VOLUME = 0.55;          // 최종 음량 (0~1)
   var FADE_IN_SEC = 1.5;      // 처음 시작할 때만 부드럽게 커짐
+  var DUCK_LEVEL = 0.3;       // 목소리가 나오는 동안 BGM 음량 (원래 음량에 곱함)
+  var DUCK_DOWN_SEC = 0.25;   // 낮출 때 걸리는 시간
+  var DUCK_UP_SEC = 0.6;      // 되돌릴 때 걸리는 시간
 
   var AC = window.AudioContext || window.webkitAudioContext;
   var buffer = null;          // 풀어 둔 곡
@@ -89,7 +92,7 @@
     source.connect(gain);
     var t = ctx.currentTime + 0.05;
     gain.gain.setValueAtTime(0, t);
-    gain.gain.linearRampToValueAtTime(VOLUME, t + FADE_IN_SEC);
+    gain.gain.linearRampToValueAtTime(base(), t + FADE_IN_SEC);
     source.start(t);
     startedAt = t;
   }
@@ -123,6 +126,42 @@
     if (buffer) playBuffer(); else waiting = true;   // 아직 푸는 중이면 끝나는 대로 시작
   }
 
+  /* ---------- 목소리가 나오는 동안 BGM 낮추기 ---------- */
+  var ducked = false;
+  var level = 1;              // 장면에 따라 바꾸는 기본 음량 배율 (1 = 원래 음량)
+  var LEVEL_SEC = 1.5;        // 기본 음량을 바꿀 때 걸리는 시간
+  function base() { return VOLUME * level; }
+
+  function rampTo(level, sec) {
+    if (mode === 'webaudio' && gain) {
+      var now = ctx.currentTime, p = gain.gain;
+      p.cancelScheduledValues(now);
+      p.setValueAtTime(p.value, now);               // 처음 커지는 중이었어도 지금 값에서 이어서
+      p.linearRampToValueAtTime(level, now + sec);
+    } else if (mode === 'element') {
+      var a = document.getElementById('bgm');
+      if (a) a.volume = level;
+    }
+  }
+
+  function duck() {
+    if (ducked) return;
+    ducked = true;
+    rampTo(base() * DUCK_LEVEL, DUCK_DOWN_SEC);
+  }
+
+  function unduck() {
+    if (!ducked) return;
+    ducked = false;
+    rampTo(base(), DUCK_UP_SEC);
+  }
+
+  // 장면 분위기에 맞춰 기본 음량을 살짝 바꿈 (1 = 원래). 목소리 재생 중이면 끝난 뒤 이 음량으로 돌아감
+  function setLevel(k) {
+    level = k;
+    if (started && !ducked) rampTo(base(), LEVEL_SEC);
+  }
+
   // 확인용: 지금 곡의 몇 초 지점인지
   function position() {
     if (mode === 'webaudio' && buffer) return Math.max(0, ctx.currentTime - startedAt) % buffer.duration;
@@ -132,6 +171,9 @@
 
   window.BGM = {
     start: start,
+    duck: duck,       // 목소리 시작할 때
+    unduck: unduck,   // 목소리가 끝나거나 다음 줄로 넘어갈 때
+    setLevel: setLevel,
     status: function () {
       return { mode: mode, started: started, ready: !!buffer, contextState: ctx ? ctx.state : null,
                position: position(), duration: buffer ? buffer.duration : null };
