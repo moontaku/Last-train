@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 120" width="80" height="120">
+  <!-- 노란 가방을 멘 아이 (오른쪽을 봄). 동화책 그림체: 큰 머리, 리본, 반짝이는 눈, 퍼프 소매, 물결 치맛단 -->
+  <defs>
+    <!-- 잔잔한 파스텔 질감 -->
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="2.4" numOctaves="2" seed="11" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.5 1.2" result="mask"/>
+      <feComposite in="SourceGraphic" in2="mask" operator="in" result="tex"/>
+      <feDisplacementMap in="tex" in2="n" scale=".5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <radialGradient id="face" cx=".62" cy=".4" r=".7">
+      <stop offset="0" stop-color="#fff0e2"/>
+      <stop offset=".7" stop-color="#fcdcc6"/>
+      <stop offset="1" stop-color="#f3c3ab"/>
+    </radialGradient>
+    <radialGradient id="cheek">
+      <stop offset="0" stop-color="#f4899c" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#f4899c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a3b8c"/>
+      <stop offset="1" stop-color="#2a2059"/>
+    </linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#e6d6f3"/>
+    </linearGradient>
+    <linearGradient id="bag" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffdc6e"/>
+      <stop offset="1" stop-color="#efb137"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="41" cy="113" rx="18" ry="3" fill="#140c36" opacity=".3"/>
+
+  <g filter="url(#soft)">
+    <!-- 다리 · 흰 양말 · 메리제인 구두 -->
+    <rect x="33.5" y="86" width="5" height="20" rx="2.5" fill="#fcdcc6"/>
+    <rect x="42.5" y="86" width="5" height="20" rx="2.5" fill="#fcdcc6"/>
+    <rect x="33" y="99" width="6" height="8" rx="2" fill="#fffaf2"/>
+    <rect x="42" y="99" width="6" height="8" rx="2" fill="#fffaf2"/>
+    <path d="M31.6 109.6 Q31.8 105.6 36.4 105.8 Q41.2 106 41 109.6 Z" fill="#b5524a"/>
+    <path d="M40.6 109.6 Q40.8 105.6 45.4 105.8 Q50.2 106 50 109.6 Z" fill="#b5524a"/>
+    <path d="M33.4 106.6 H39.4 M42.4 106.6 H48.4" stroke="#7e3330" stroke-width=".8"/>
+
+    <!-- 노란 가방 (등 뒤) + 별 장식 -->
+    <rect x="13.5" y="56" width="19" height="27" rx="7" fill="url(#bag)"/>
+    <path d="M13.5 64 Q13.5 56 21 56 H25 Q32.5 56 32.5 64 V67 H13.5 Z" fill="#e8a52c"/>
+    <rect x="20.4" y="64.6" width="5.2" height="4" rx="1.5" fill="#fff4c8"/>
+    <path d="M19.5 82 L18.5 88" stroke="#c98a1e" stroke-width=".7"/>
+    <path d="M18.3 87.6 l1.1 2.2 2.4.35 -1.75 1.7.42 2.4 -2.15-1.15 -2.15 1.15.42-2.4 -1.75-1.7 2.4-.35z" fill="#ffd34d"/>
+
+    <!-- 뒤쪽 퍼프 소매 -->
+    <ellipse cx="30.5" cy="61.5" rx="5.5" ry="4.8" fill="#f6ecfa"/>
+
+    <!-- 원피스: A라인 + 물결 치맛단 -->
+    <path d="M30 57 Q40 53 50 57 L57.6 88 q-3.36 4 -6.72 0 q-3.36 4 -6.72 0 q-3.36 4 -6.72 0 q-3.36 4 -6.72 0 q-3.36 4 -6.72 0 Z" fill="url(#dress)"/>
+    <path d="M57.6 88 q-3.36 4 -6.72 0 q-3.36 4 -6.72 0 q-3.36 4 -6.72 0 q-3.36 4 -6.72 0 q-3.36 4 -6.72 0" fill="none" stroke="#f4a3bd" stroke-width="1.1"/>
+    <g fill="#f6a5c0">
+      <circle cx="36" cy="71" r="1"/><circle cx="46.5" cy="66.5" r="1"/><circle cx="42.5" cy="78" r="1"/>
+      <circle cx="52.5" cy="80" r="1"/><circle cx="31" cy="83" r="1"/>
+    </g>
+    <g fill="#ffd77a"><circle cx="40" cy="71.5" r=".7"/><circle cx="49" cy="74" r=".7"/><circle cx="35.5" cy="80" r=".7"/></g>
+
+    <!-- 가방끈 + 끈을 쥔 손 -->
+    <path d="M33.5 58 Q32.5 64 31.5 72" stroke="#d99a22" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <circle cx="31.6" cy="70.6" r="2.4" fill="#fcdcc6"/>
+
+    <!-- 둥근 깃 -->
+    <path d="M33 57 Q37 63.5 41 58 Q45 63.5 49 57 Q41 54 33 57 Z" fill="#fffdf8" stroke="#f4a3bd" stroke-width=".8"/>
+
+    <!-- 앞쪽 퍼프 소매 + 팔 -->
+    <path d="M51 64 Q54 70 55.4 76" stroke="#fcdcc6" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+    <circle cx="55.6" cy="77" r="2.6" fill="#fcdcc6"/>
+    <ellipse cx="50" cy="61" rx="6" ry="5" fill="#fffaf0"/>
+    <path d="M45 63.5 Q50 66.5 55.5 63" stroke="#f4a3bd" stroke-width=".8" fill="none"/>
+
+    <!-- 목 -->
+    <rect x="39" y="49" width="6.5" height="8" rx="2" fill="#f3c3ab"/>
+
+    <!-- 뒷머리 -->
+    <path d="M22 40 C20 22 32 14 46 15 C58 16 64 25 63 36 C63 44 60 50 56 52 L30 52 C25 50 22 46 22 40 Z" fill="url(#hair)"/>
+
+    <!-- 얼굴 -->
+    <circle cx="46" cy="37" r="16.5" fill="url(#face)"/>
+    <ellipse cx="38.4" cy="41.5" rx="1.7" ry="2.3" fill="#f3c3ab"/>
+
+    <!-- 앞머리 · 옆머리 (끝이 살짝 말림) -->
+    <path d="M27 38 C26 25 35 18 46 18.5 C55 19 61 24 62.5 31 C58 28.5 53 28 49 29.5 C47 27.5 44 27.5 41 29.5 C38 31 36.5 34 35.5 38 C35 43 33.5 48 30 51 C27.5 48 27 43 27 38 Z" fill="url(#hair)"/>
+    <path d="M30 51 Q26.5 52.5 25.5 49.5" stroke="#2a2059" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M31.5 30 C36 23.5 46 21.2 54.5 24" stroke="#9a8de0" stroke-width="2" fill="none" opacity=".75" stroke-linecap="round"/>
+    <path d="M29.5 36 C29.6 33.5 30.4 31.6 31.6 30.2" stroke="#9a8de0" stroke-width="1.4" fill="none" opacity=".55" stroke-linecap="round"/>
+
+    <!-- 리본 -->
+    <path d="M30.5 22.5 L23.6 18.4 Q21.6 22.6 23.8 27 Z" fill="#f49ab8"/>
+    <path d="M30.5 22.5 L36.4 16.6 Q39 20.4 36.6 25 Z" fill="#f49ab8"/>
+    <path d="M30.5 22.5 L27 30.5 M30.5 22.5 L33.2 30" stroke="#e57aa0" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="30.5" cy="22.5" r="2" fill="#e57aa0"/>
+  </g>
+
+  <!-- 눈·볼·입: 질감 없이 또렷하게 -->
+  <ellipse cx="52.6" cy="38" rx="2.6" ry="3.3" fill="#2a1f4f"/>
+  <circle cx="53.5" cy="36.8" r="1.05" fill="#fff"/>
+  <circle cx="51.9" cy="39.5" r=".5" fill="#fff" opacity=".85"/>
+  <ellipse cx="52" cy="44.2" rx="4.4" ry="3.1" fill="url(#cheek)"/>
+  <circle cx="59.8" cy="40.6" r=".65" fill="#e39c88"/>
+  <path d="M54.6 46.4 Q56.3 47.9 58 46.4" stroke="#c45c6a" stroke-width="1" fill="none" stroke-linecap="round"/>
+</svg>

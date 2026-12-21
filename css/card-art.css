@@ -1,0 +1,49 @@
+/* =====================================================================
+   카드 앞면 일러스트 시안 — 지금은 ♣2(data-id="C2") 한 장에만 적용
+   ---------------------------------------------------------------------
+   - 그림: assets/cards/C2.svg (왼쪽 위·오른쪽 아래를 비운 그림 영역)
+   - 숫자·무늬: 기존 HTML(.corner)을 그대로 쓰고, 그림의 빈 홈 위에 크게 놓음
+   - 중앙의 기본 무늬(.pip)는 숨김
+   - 시안을 빼려면 index.html에서 이 파일의 <link>만 지우면 됩니다.
+   다른 카드로 넓힐 때는 [data-id="C2"]를 해당 카드 id로 복사하세요.
+   (id = 무늬 S/H/D/C + 숫자 1~13. 예: 하트 Q = H12)
+   ===================================================================== */
+:root {
+  --art-paper: #fbf6ea;      /* 아이보리 종이 */
+  --art-border: #d9cfb6;
+  --art-ink: #1b1f45;        /* 숫자·무늬 색 (검은 무늬 카드) */
+  --art-ink-red: #b8323a;    /* 붉은 무늬 카드용 (나중에 쓸 때) */
+}
+
+.card[data-id="C2"] {
+  background: var(--art-paper) url("../assets/cards/C2.svg") center / 100% 100% no-repeat;
+  border-color: var(--art-border);
+  color: var(--art-ink);
+}
+.card[data-id="C2"] .pip { display: none; }
+
+/* 왼쪽 위: 가장 먼저 읽히도록 크고 진하게 (그림 홈 너비 = 카드 폭의 36%) */
+.card[data-id="C2"] .tl {
+  top: calc(var(--card-h) * .035);
+  left: 0;
+  width: calc(var(--card-w) * .36);
+}
+.card[data-id="C2"] .tl .rank {
+  font-size: calc(var(--card-w) * .34);
+  font-weight: 800;
+  letter-spacing: -.03em;
+}
+.card[data-id="C2"] .tl .suit {
+  font-size: calc(var(--card-w) * .25);
+  margin-top: calc(var(--card-w) * .01);
+}
+
+/* 오른쪽 아래: 작고 조금 옅게 (그림 홈 너비 = 카드 폭의 30%) */
+.card[data-id="C2"] .br {
+  bottom: calc(var(--card-h) * .03);
+  right: 0;
+  width: calc(var(--card-w) * .30);
+  opacity: .85;
+}
+.card[data-id="C2"] .br .rank { font-size: calc(var(--card-w) * .22); font-weight: 800; }
+.card[data-id="C2"] .br .suit { font-size: calc(var(--card-w) * .17); }

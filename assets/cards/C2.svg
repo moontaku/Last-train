@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 184" width="128" height="184" preserveAspectRatio="none">
+  <!-- ♣2 앞면 그림 (시안)
+       - 왼쪽 위·오른쪽 아래는 그림을 비워 두고(홈), 그 자리에 HTML의 숫자·무늬가 올라갑니다.
+       - 막차 창밖으로 스쳐 가는 세 그루 나무가 클로버 모양으로 모여 있고, 멀리 역 불빛이 보입니다. -->
+  <defs>
+    <!-- 아이보리 종이 결 -->
+    <filter id="paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="2" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .3  0 0 0 -.9 .55"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <!-- 그림 위 잔 질감 -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .9  0 0 0 -1 .7"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <!-- 그림 영역: 왼쪽 위·오른쪽 아래에 숫자 자리 홈 -->
+    <clipPath id="panel">
+      <path id="panelShape" d="M56 8 H110 A10 10 0 0 1 120 18 V110 A10 10 0 0 1 110 120 H100 A10 10 0 0 0 90 130 V166 A10 10 0 0 1 80 176 H18 A10 10 0 0 1 8 166 V96 A10 10 0 0 1 18 86 H36 A10 10 0 0 0 46 76 V18 A10 10 0 0 1 56 8 Z"/>
+    </clipPath>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141a46"/>
+      <stop offset=".65" stop-color="#26306e"/>
+      <stop offset="1" stop-color="#3b3a7e"/>
+    </linearGradient>
+    <radialGradient id="station" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(28 140) scale(46 30)">
+      <stop offset="0" stop-color="#ffcf7a" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#ff9e6a" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ff8a7a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="crown" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5fc4b2"/>
+      <stop offset=".55" stop-color="#2f8f88"/>
+      <stop offset="1" stop-color="#1d5f63"/>
+    </linearGradient>
+    <linearGradient id="trail" x1="0" x2="1">
+      <stop offset="0" stop-color="#ffe3a8" stop-opacity="0"/>
+      <stop offset=".15" stop-color="#ffe3a8" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ff9bc8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 종이 -->
+  <rect width="128" height="184" fill="#fbf6ea"/>
+  <rect width="128" height="184" fill="#fbf6ea" filter="url(#paper)" opacity=".5"/>
+
+  <g clip-path="url(#panel)">
+    <!-- 밤하늘 -->
+    <rect x="0" y="0" width="128" height="184" fill="url(#sky)"/>
+    <path d="M20 30 C60 50 90 40 128 70 L128 95 C90 70 60 80 20 58 Z" fill="#b6a3ff" opacity=".18"/>
+    <g fill="#fff3d0">
+      <circle cx="62" cy="20" r="1.3"/><circle cx="104" cy="28" r="1.6"/><circle cx="86" cy="16" r=".9"/>
+      <circle cx="112" cy="58" r="1.1"/><circle cx="58" cy="44" r=".9"/><circle cx="24" cy="104" r="1"/>
+    </g>
+    <path d="M100 38 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6-3.6 -3.6-1.6 3.6-1.6z" fill="#ffd77a"/>
+
+    <!-- 스쳐 가는 빛줄기 (열차가 달리는 느낌) -->
+    <rect x="52" y="62" width="64" height="2.2" fill="url(#trail)"/>
+    <rect x="14" y="118" width="40" height="1.6" fill="url(#trail)" opacity=".8"/>
+
+    <!-- 멀리 보이는 역 불빛 -->
+    <rect x="0" y="100" width="70" height="70" fill="url(#station)"/>
+    <path d="M14 146 V136 L24 130 L34 136 V146 Z" fill="#2a2558"/>
+    <rect x="18" y="138" width="4" height="4" fill="#ffd27e"/>
+    <rect x="26" y="138" width="4" height="4" fill="#ffd27e"/>
+    <path d="M40 146 V128" stroke="#2a2558" stroke-width="1.4"/>
+    <circle cx="40" cy="127.5" r="2.2" fill="#fff0c8"/>
+
+    <!-- 언덕 -->
+    <path d="M0 150 C30 140 60 146 90 142 C108 140 120 144 128 146 V184 H0 Z" fill="#1d4a5a"/>
+
+    <!-- 세 그루 나무 = 클로버 -->
+    <path d="M64 112 C63 126 61 140 55 152 H75 C69 140 67 126 66 112 Z" fill="#1b3340"/>
+    <path d="M65 116 L52 108 M65 116 L78 108" stroke="#1b3340" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="65" cy="72" r="20" fill="url(#crown)"/>
+    <circle cx="46" cy="103" r="20" fill="url(#crown)"/>
+    <circle cx="84" cy="103" r="20" fill="url(#crown)"/>
+    <!-- 잎사귀 하이라이트 (역 불빛을 받은 쪽) -->
+    <path d="M52 63 Q58 54 68 55" stroke="#a8f0dc" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+    <path d="M32 96 Q37 87 47 87" stroke="#ffd9a0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".65"/>
+    <path d="M73 94 Q78 86 87 87" stroke="#a8f0dc" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".6"/>
+    <g fill="#1d5f63" opacity=".55">
+      <ellipse cx="72" cy="80" rx="5" ry="2.4" transform="rotate(-25 72 80)"/>
+      <ellipse cx="52" cy="112" rx="5" ry="2.4" transform="rotate(-25 52 112)"/>
+      <ellipse cx="92" cy="110" rx="5" ry="2.4" transform="rotate(-25 92 110)"/>
+    </g>
+
+    <!-- 앞쪽 덤불 실루엣 -->
+    <path d="M0 162 C10 150 24 152 30 160 C36 152 48 154 52 166 V184 H0 Z" fill="#141a46"/>
+    <path d="M78 176 C82 162 96 160 104 168 C110 158 124 160 128 170 V184 H78 Z" fill="#141a46"/>
+    <g fill="#f4a6c8"><circle cx="22" cy="164" r="1.6"/><circle cx="96" cy="170" r="1.5"/></g>
+    <g fill="#ffd27a"><circle cx="34" cy="168" r="1.3"/><circle cx="108" cy="172" r="1.3"/></g>
+
+    <!-- 잔 질감 -->
+    <rect x="0" y="0" width="128" height="184" fill="#fff" filter="url(#grain)" opacity=".22"/>
+  </g>
+
+  <!-- 그림 가장자리 -->
+  <use href="#panelShape" fill="none" stroke="#1b2048" stroke-opacity=".18" stroke-width="1"/>
+</svg>

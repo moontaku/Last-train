@@ -1,0 +1,158 @@
+/* =====================================================================
+   테마: 색감 · 글꼴 · 배경 이미지 · 카드 디자인
+   이 파일의 변수만 바꿔도 전체 분위기가 바뀝니다.
+   ===================================================================== */
+:root {
+  /* ---------------- 글꼴 ----------------
+     PC에 설치된 글꼴을 이름으로 불러옵니다. 없으면 뒤의 글꼴로 차례로 대체됩니다.
+     이야기 글꼴: 게임 제목, 등장인물 대사, 장면 지문, 엔딩 문구
+     UI 글꼴: 버튼, 규칙, 상태 바, 카드 판 라벨, 현재 행동 안내, 대사창 속 진행 안내 */
+  /* 지금은 이야기도 UI와 같은 프리텐다드. 바탕체로 되돌리려면 아래 줄을 이 값으로:
+     "Gowun Batang", "고운바탕", "Nanum Myeongjo", "AppleMyungjo", "Batang", "바탕", serif */
+  --font-story: var(--font-ui);
+  --font-ui: "Pretendard", "Pretendard Variable", "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", system-ui, sans-serif;
+  /* 카드 숫자·무늬: 기존 카드 설정 그대로 (UI 글꼴을 바꿔도 카드는 바뀌지 않도록 따로 둠) */
+  --font-card: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+
+  --story-weight: 400;           /* 대사·지문 (Regular) */
+  --story-title-weight: 700;     /* 게임 제목·엔딩 제목에만 700 */
+  --speaker-weight: 600;         /* 화자 이름 */
+  --ui-weight: 400;              /* UI 기본 */
+  --ui-weight-strong: 600;       /* 버튼·현재 행동 안내 (한 단계 굵게: SemiBold) */
+
+  /* 대사창 글자 */
+  --line-size: 1.125rem;         /* 대사·지문 18px (데스크톱) */
+  --line-weight: 400;
+  --line-height: 1.65;
+  --line-ink: #fbefd6;           /* 지금 대사: 따뜻한 아이보리 */
+  --history-size: 1.125rem;      /* 위쪽 지난 지문도 18px */
+  --history-ink: rgba(251, 239, 214, 0.68);   /* 같은 아이보리를 조금 옅게 */
+
+  /* 전체 색감 */
+  --bg: #120e26;                 /* 페이지 바탕 (깊은 남보라) */
+  --ink: #f1ebe0;                /* 기본 글자 */
+  --ink-dim: #a9a2c4;            /* 흐린 글자 */
+  --accent: #f2c94c;             /* 강조 (노란 가방 색) */
+  --accent-glow: rgba(255, 214, 110, 0.55);
+  --accent-ink: #1b1606;         /* 강조 버튼 위 글자 */
+  --danger: #ff8a7a;
+
+  /* ---------------- 객차 장면 ----------------
+     참고: 남보라 밤하늘 + 분홍·라벤더 은하수 + 호박색 등불 + 파스텔 그레인 */
+  --scene-bg-image: none;        /* 배경 이미지로 바꾸려면: url("../assets/carriage.jpg") */
+  --scene-bg-size: cover;
+  --car-wall-top: #3a2f6e;       /* 벽 위쪽 (등불 아래) */
+  --car-wall-mid: #4c3c82;
+  --car-wall-bottom: #2d2352;
+  --car-floor: #1c1634;
+  --wall-wash-pink: rgba(236, 150, 196, 0.22);      /* 벽에 번진 수채 얼룩 */
+  --wall-wash-lavender: rgba(160, 150, 255, 0.22);
+
+  /* 등불 */
+  --car-light: rgba(255, 226, 170, 0.95);
+  --lamp-glow: rgba(255, 190, 120, 0.32);
+  --lamp-glow-soft: rgba(255, 170, 130, 0.14);
+
+  /* 창밖 하늘 (세 창문에 이어지는 은하수) */
+  --sky-deep: #17123f;
+  --sky-mid: #2c2470;
+  --nebula-lavender: rgba(168, 150, 255, 0.55);
+  --nebula-pink: rgba(244, 152, 210, 0.55);
+  --nebula-peach: rgba(255, 196, 160, 0.30);
+  --nebula-teal: rgba(110, 220, 210, 0.18);
+  --star: #fff6dc;
+  --star-gold: #ffd27a;
+  --star-pink: #ffc4e6;
+
+  /* 창틀 */
+  --window-frame: #d6a67a;               /* 따뜻한 놋쇠·살구빛 */
+  --window-frame-light: rgba(255, 230, 190, 0.7);
+  --window-frame-glow: rgba(255, 180, 120, 0.22);
+  --window-inner-shade: rgba(14, 8, 40, 0.65);
+  --window-glass: #17123f;               /* (예전 변수, 호환용) */
+
+  /* 터널 안 (지나가는 등 그림: assets/scenery/tunnel-lamps.svg) */
+  --tunnel-wall-top: #2a1d50;
+  --tunnel-wall-bottom: #150e2e;
+  --tunnel-wash: rgba(255, 150, 190, 0.18);
+
+  /* 손잡이 */
+  --handle: #e0b27e;
+  --handle-strap: #b79ad8;
+  --handle-glow: rgba(255, 200, 130, 0.45);
+
+  /* 좌석 (빛바랜 장밋빛 벨벳) */
+  --bench: #a86a8e;
+  --bench-dark: #5c3a66;
+  --bench-highlight: rgba(255, 196, 200, 0.45);
+  --bench-seam: rgba(60, 30, 70, 0.35);
+  --bench-glow: rgba(255, 170, 150, 0.18);
+
+  /* 창밖 승강장 */
+  --platform-wall-top: rgba(60, 48, 130, 0.05);    /* 위쪽은 투명하게: 은하수가 비쳐 보임 */
+  --platform-wall-bottom: rgba(40, 30, 92, 0.55);
+  --platform-lamp: rgba(255, 210, 150, 0.35);
+  --platform-edge: rgba(255, 224, 160, 0.55);
+  --platform-floor: rgba(150, 132, 220, 0.6);
+  --figure-rim: rgba(255, 228, 180, 0.75);   /* 창밖 인물 그림 가장자리 빛 */
+  --figure-glow: rgba(255, 190, 150, 0.35);
+
+  /* 질감: 파스텔 그레인 + 수채 얼룩 (SVG 노이즈) — 끄려면 --texture-opacity: 0 */
+  --texture-opacity: 0.55;
+  --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .94 0 0 0 0 .86 .9 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --texture-wash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' preserveAspectRatio='none'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .02' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .78 0 0 0 0 .9 1.4 0 0 0 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+
+  /* 분위기별 (story.js의 mood) */
+  --mood-tunnel-tint: rgba(16, 10, 44, 0.38);
+  --mood-platform-glow: rgba(190, 170, 255, 0.28);
+  --mood-eunha-glow: rgba(255, 175, 225, 0.38);
+  --mood-terminal-glow: rgba(255, 200, 150, 0.32);
+
+  /* 대사창 */
+  --dialogue-bg: rgba(26, 20, 58, 0.84);
+  --dialogue-border: rgba(255, 206, 150, 0.38);
+  --speaker: #f6cf72;
+  --voice-tape: #b9c6ff;
+  --voice-phone: #ffc9a3;
+  --voice-system: #c4bce0;
+
+  /* 카드 판 */
+  --table-bg: #2c2358;           /* 카드 판: 객차 벽과 이어지는 남보라 벨벳 */
+  --table-bg-2: #171233;
+  --table-glow: rgba(255, 190, 130, 0.13);   /* 천장 등이 판 위로 떨어지는 빛 */
+  --table-wash: rgba(236, 150, 196, 0.08);   /* 가장자리 분홍 얼룩 */
+  --table-line: rgba(255, 214, 160, 0.18);   /* 객차와 판 사이 경계선 */
+  --table-texture-opacity: 0.4;
+
+  /* 카드 디자인 */
+  /* 카드 크기: 데스크톱 84×122px. 좁은 화면에서는 손패 8장이 한 줄에 들어가도록 화면 폭에 맞춰 줄어듦
+     (8장 + 간격 7개 + 카드판·손패 영역 여백 ≈ 100vw - 6.15rem - 20px. 최소 30px) */
+  --card-w: clamp(30px, calc((100vw - 6.15rem - 20px) / 8), 84px);
+  --card-h: calc(var(--card-w) * 122 / 84);
+  --card-radius: 8px;
+  --card-face: #fbf7ec;
+  --card-border: #d8d0bb;
+  --card-red: #c0392b;
+  --card-black: #1f2330;
+  --card-back: #1b1f4f url("../assets/cards/back.svg") center / 100% 100% no-repeat;   /* 뒷면 그림 */
+  --card-back-border: #d9cfb6;   /* 뒷면 테두리 (아이보리 종이 가장자리) */
+  --card-selected: #f2c94c;      /* 조합으로 고른 카드 */
+  --card-discarding: #ff8a7a;    /* 버리려고 고른 카드 */
+  --card-fresh: #7fd1b9;         /* 방금 가져온 카드 */
+
+  /* 단계별 강조 (지금 눌러야 하는 영역) */
+  --zone-active-bg: rgba(242, 201, 76, 0.08);
+  --zone-active-border: rgba(242, 201, 76, 0.45);
+  --zone-idle-opacity: 0.55;     /* 지금 누를 수 없는 영역 (공개 카드·더미) */
+  --hand-idle-opacity: 0.88;     /* 가져오기 단계의 손패: 누를 수 없어도 숫자·무늬가 또렷하게 */
+  --draw-outline: rgba(242, 201, 76, 0.75);
+  --draw-outline-dim: rgba(242, 201, 76, 0.15);
+  --hand-outline: rgba(242, 201, 76, 0.3);
+}
+
+/* 좁은 화면: 카드판 여백·간격이 작아지므로(layout.css) 그만큼 카드를 크게 계산 (스크롤바 없음) */
+@media (max-width: 640px) {
+  :root { --card-w: clamp(28px, calc((100vw - 2rem - 2px - 7 * .3rem) / 8), 84px); }
+}
+
+

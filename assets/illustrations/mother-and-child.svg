@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="120" height="140">
+  <!-- 손을 잡고 걸어가는 엄마와 아이 (오른쪽으로 걸음). 엄마가 아이의 노란 가방을 대신 들고 있음 -->
+  <defs>
+    <filter id="crayon" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="2.4" numOctaves="2" seed="23" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.5 1.2" result="mask"/>
+      <feComposite in="SourceGraphic" in2="mask" operator="in" result="tex"/>
+      <feDisplacementMap in="tex" in2="n" scale=".5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <radialGradient id="cheek">
+      <stop offset="0" stop-color="#f2889a" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#f2889a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b585b4"/>
+      <stop offset="1" stop-color="#6f4b8e"/>
+    </linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#e6d6f3"/>
+    </linearGradient>
+    <radialGradient id="face" cx=".62" cy=".4" r=".7">
+      <stop offset="0" stop-color="#fff0e2"/>
+      <stop offset=".7" stop-color="#fcdcc6"/>
+      <stop offset="1" stop-color="#f3c3ab"/>
+    </radialGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a3b8c"/>
+      <stop offset="1" stop-color="#2a2059"/>
+    </linearGradient>
+    <linearGradient id="bag" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd966"/>
+      <stop offset="1" stop-color="#eeb43a"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="66" cy="134" rx="22" ry="3" fill="#140c36" opacity=".32"/>
+  <ellipse cx="34" cy="132.5" rx="11" ry="2.2" fill="#140c36" opacity=".32"/>
+
+  <g filter="url(#crayon)">
+    <!-- ===== 엄마 ===== -->
+    <!-- 뒷다리·앞다리 (걷는 자세) -->
+    <path d="M60 110 L55 130" stroke="#3b2f6b" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M71 110 L78 129" stroke="#3b2f6b" stroke-width="4.2" stroke-linecap="round"/>
+    <ellipse cx="55.5" cy="131" rx="4.6" ry="2.1" fill="#5a3a3a"/>
+    <ellipse cx="80" cy="130" rx="4.6" ry="2.1" fill="#5a3a3a"/>
+
+    <!-- 뒤쪽 팔: 아이 손을 잡으러 내려감 -->
+    <path d="M59 50 Q50.5 76 46.5 99" stroke="#7a5291" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="46" cy="101.4" r="2.8" fill="#f4cdb5"/>
+
+    <!-- 코트 -->
+    <path d="M56 44 Q65 39 74 44 L84 112 Q66 117.5 48 112 Z" fill="url(#coat)"/>
+    <path d="M72 47 L78.5 112" stroke="#5e3f78" stroke-width="1.1" opacity=".7"/>
+    <circle cx="75.2" cy="66" r="1.1" fill="#f3d9b0"/>
+    <circle cx="76.6" cy="80" r="1.1" fill="#f3d9b0"/>
+    <path d="M51 104 Q66 108 82 104" fill="none" stroke="#caa1cf" stroke-width="1" opacity=".6"/>
+
+    <!-- 목도리 -->
+    <path d="M57 43.5 Q65.5 48.5 74 43.5 L74.5 47 Q65.5 52 56.5 47 Z" fill="#f4c49c"/>
+    <path d="M71.5 47 L74.5 60 L77.5 59 L75 46.5 Z" fill="#eeb48a"/>
+
+    <!-- 앞쪽 팔: 노란 가방을 듦 -->
+    <path d="M70 50 Q78 63 82.5 76" stroke="#8f62a0" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="83" cy="77.8" r="2.8" fill="#f4cdb5"/>
+    <path d="M80.5 78 Q84 84 87.5 79" stroke="#d99a22" stroke-width="1.6" fill="none"/>
+    <rect x="77.5" y="80.5" width="15" height="18.5" rx="5" fill="url(#bag)"/>
+    <rect x="77.5" y="80.5" width="15" height="7" rx="3.5" fill="#e3a52a"/>
+    <rect x="82.6" y="91" width="4.8" height="3.2" rx="1.2" fill="#fff4c8"/>
+
+    <!-- 얼굴: 아이 쪽으로 살짝 숙인 모습 -->
+    <circle cx="65" cy="31" r="10.5" fill="#f4cdb5"/>
+    <circle cx="54.5" cy="27.5" r="5.6" fill="#2b2258"/>
+    <path d="M54.5 33.5 C53 21.5 61 16.5 69 18.3 C74 19.6 76.6 23 76 26.2 C71 24.6 66 25 63 27.3 C62 31.3 60 35.2 57 38.2 C55 37.2 54.6 35.6 54.5 33.5 Z" fill="#2b2258"/>
+    <path d="M58.5 23 C62 20.4 67 20.2 70.5 22" stroke="#7d70c4" stroke-width="1.2" fill="none" opacity=".75" stroke-linecap="round"/>
+    <path d="M69.6 30.2 Q71.2 31.6 72.8 30.2" stroke="#2a1f4f" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    <circle cx="70.5" cy="35" r="3.2" fill="url(#cheek)"/>
+    <path d="M73.4 36.6 Q74.6 37.4 75.4 36.4" stroke="#a85560" stroke-width=".9" fill="none" stroke-linecap="round"/>
+
+    <!-- ===== 아이 (child.svg와 같은 그림체, 0.53배) ===== -->
+    <g transform="translate(12 73) scale(.53)">
+      <!-- 걷는 다리 · 흰 양말 · 구두 -->
+      <path d="M36 87 L31.5 105" stroke="#fcdcc6" stroke-width="5" stroke-linecap="round"/>
+      <path d="M32.6 100.5 L31.4 105.4" stroke="#fffaf2" stroke-width="6" stroke-linecap="round"/>
+      <path d="M26 109.6 Q26.4 105.6 31 105.8 Q35.6 106 35.2 109.6 Z" fill="#b5524a"/>
+      <path d="M45 87 L50.5 104" stroke="#fcdcc6" stroke-width="5" stroke-linecap="round"/>
+      <path d="M49 99.6 L50.6 104.4" stroke="#fffaf2" stroke-width="6" stroke-linecap="round"/>
+      <path d="M46.6 108.6 Q47 104.6 51.6 104.8 Q56.2 105 55.8 108.6 Z" fill="#b5524a"/>
+      <!-- 뒤로 흔드는 팔 -->
+      <path d="M30.5 63 Q27 69 25 74.5" stroke="#fcdcc6" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="24.8" cy="75.6" r="2.4" fill="#fcdcc6"/>
+      <ellipse cx="30.5" cy="61.5" rx="5.5" ry="4.8" fill="#f6ecfa"/>
+      <!-- 원피스 -->
+      <path d="M30 57 Q40 53 50 57 L57.6 88 q-3.36 4 -6.72 0 q-3.36 4 -6.72 0 q-3.36 4 -6.72 0 q-3.36 4 -6.72 0 q-3.36 4 -6.72 0 Z" fill="url(#dress)"/>
+      <path d="M57.6 88 q-3.36 4 -6.72 0 q-3.36 4 -6.72 0 q-3.36 4 -6.72 0 q-3.36 4 -6.72 0 q-3.36 4 -6.72 0" fill="none" stroke="#f4a3bd" stroke-width="1.1"/>
+      <g fill="#f6a5c0"><circle cx="36" cy="71" r="1"/><circle cx="46.5" cy="66.5" r="1"/><circle cx="42.5" cy="78" r="1"/><circle cx="52.5" cy="80" r="1"/><circle cx="31" cy="83" r="1"/></g>
+      <g fill="#ffd77a"><circle cx="40" cy="71.5" r=".7"/><circle cx="49" cy="74" r=".7"/><circle cx="35.5" cy="80" r=".7"/></g>
+      <path d="M33 57 Q37 63.5 41 58 Q45 63.5 49 57 Q41 54 33 57 Z" fill="#fffdf8" stroke="#f4a3bd" stroke-width=".8"/>
+      <!-- 엄마 손을 잡으러 뻗은 팔 -->
+      <path d="M51 63 Q57 60 62 56" stroke="#fcdcc6" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="50" cy="61" rx="6" ry="5" fill="#fffaf0"/>
+      <path d="M45 63.5 Q50 66.5 55.5 63" stroke="#f4a3bd" stroke-width=".8" fill="none"/>
+      <!-- 목 · 머리 -->
+      <rect x="39" y="49" width="6.5" height="8" rx="2" fill="#f3c3ab"/>
+      <path d="M22 40 C20 22 32 14 46 15 C58 16 64 25 63 36 C63 44 60 50 56 52 L30 52 C25 50 22 46 22 40 Z" fill="url(#hair)"/>
+      <circle cx="46" cy="37" r="16.5" fill="url(#face)"/>
+      <ellipse cx="38.4" cy="41.5" rx="1.7" ry="2.3" fill="#f3c3ab"/>
+      <path d="M27 38 C26 25 35 18 46 18.5 C55 19 61 24 62.5 31 C58 28.5 53 28 49 29.5 C47 27.5 44 27.5 41 29.5 C38 31 36.5 34 35.5 38 C35 43 33.5 48 30 51 C27.5 48 27 43 27 38 Z" fill="url(#hair)"/>
+      <path d="M30 51 Q26.5 52.5 25.5 49.5" stroke="#2a2059" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M31.5 30 C36 23.5 46 21.2 54.5 24" stroke="#9a8de0" stroke-width="2" fill="none" opacity=".75" stroke-linecap="round"/>
+      <path d="M30.5 22.5 L23.6 18.4 Q21.6 22.6 23.8 27 Z" fill="#f49ab8"/>
+      <path d="M30.5 22.5 L36.4 16.6 Q39 20.4 36.6 25 Z" fill="#f49ab8"/>
+      <circle cx="30.5" cy="22.5" r="2" fill="#e57aa0"/>
+    </g>
+  </g>
+  <g transform="translate(12 73) scale(.53)">
+    <ellipse cx="52.8" cy="36.6" rx="2.6" ry="3.3" fill="#2a1f4f"/>
+    <circle cx="53.7" cy="35.3" r="1.05" fill="#fff"/>
+    <circle cx="52.1" cy="38.1" r=".5" fill="#fff" opacity=".85"/>
+    <ellipse cx="52" cy="44" rx="4.4" ry="3.1" fill="url(#cheek)"/>
+    <circle cx="59.8" cy="40.4" r=".65" fill="#e39c88"/>
+    <path d="M54.6 46.2 Q56.3 47.7 58 46.2" stroke="#c45c6a" stroke-width="1" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

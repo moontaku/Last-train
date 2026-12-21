@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 100" width="480" height="100" preserveAspectRatio="none">
+  <!-- 터널 안: 벽 마디, 지나가는 터널 등, 케이블 (가로 타일) -->
+  <defs>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#ffe3a8" stop-opacity=".9"/>
+      <stop offset=".5" stop-color="#ffae74" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#ff8a8a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tail" x1="0" x2="1">
+      <stop offset="0" stop-color="#ffe0a0" stop-opacity=".9"/>
+      <stop offset=".4" stop-color="#ffa878" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ff8fbf" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rib" x1="0" x2="1">
+      <stop offset="0" stop-color="#140c2c" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#140c2c" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#140c2c" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="40" y="0" width="22" height="100" fill="url(#rib)"/>
+  <rect x="280" y="0" width="22" height="100" fill="url(#rib)"/>
+  <ellipse cx="180" cy="17" rx="46" ry="12" fill="url(#halo)"/>
+  <rect x="186" y="15.6" width="170" height="2.8" fill="url(#tail)"/>
+  <ellipse cx="180" cy="17" rx="9" ry="2.6" fill="#fff4d6"/>
+  <path d="M0 71 H480" stroke="#0f0a24" stroke-opacity=".85" stroke-width="1.6"/>
+  <path d="M0 76 H480" stroke="#0f0a24" stroke-opacity=".7" stroke-width="1.2"/>
+  <path d="M0 70.6 H480" stroke="#ffb98a" stroke-opacity=".14" stroke-width=".6"/>
+  <rect x="0" y="86" width="480" height="14" fill="#120c2a" opacity=".55"/>
+</svg>

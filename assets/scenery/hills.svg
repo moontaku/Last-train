@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 120" width="600" height="120">
+  <!-- 먼 언덕 + 마을 불빛 (가로로 이어 붙는 타일: 양 끝 높이가 같음) -->
+  <defs>
+    <filter id="tex" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="5" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.2 1.4" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in"/>
+    </filter>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ffd58a" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ff9e70" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6e5dbc"/>
+      <stop offset="1" stop-color="#3a2f7c"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#tex)">
+    <path d="M0 74 C70 58 130 56 190 66 C250 76 290 84 350 72 C420 58 500 52 600 74 V120 H0 Z" fill="url(#far)" opacity=".8"/>
+    <path d="M0 74 C70 58 130 56 190 66 C250 76 290 84 350 72 C420 58 500 52 600 74" fill="none" stroke="#f3b9dc" stroke-opacity=".4" stroke-width="1.6"/>
+    <path d="M0 92 C60 82 120 84 180 92 C250 101 310 98 380 88 C450 79 530 82 600 92 V120 H0 Z" fill="#30276b" opacity=".92"/>
+    <path d="M0 92 C60 82 120 84 180 92 C250 101 310 98 380 88 C450 79 530 82 600 92" fill="none" stroke="#b9a8ff" stroke-opacity=".25" stroke-width="1.2"/>
+  </g>
+  <g>
+    <circle cx="118" cy="80" r="6" fill="url(#glow)"/><circle cx="118" cy="80" r="1.1" fill="#fff0c8"/>
+    <circle cx="134" cy="83" r="5" fill="url(#glow)"/><circle cx="134" cy="83" r="1" fill="#fff0c8"/>
+    <circle cx="298" cy="94" r="6" fill="url(#glow)"/><circle cx="298" cy="94" r="1.1" fill="#fff0c8"/>
+    <circle cx="468" cy="76" r="5" fill="url(#glow)"/><circle cx="468" cy="76" r="1" fill="#fff0c8"/>
+    <circle cx="484" cy="79" r="6" fill="url(#glow)"/><circle cx="484" cy="79" r="1.1" fill="#fff0c8"/>
+    <circle cx="501" cy="77" r="4.5" fill="url(#glow)"/><circle cx="501" cy="77" r=".9" fill="#ffd9f0"/>
+  </g>
+</svg>

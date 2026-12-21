@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>막차까지 세 정거장</title>
+  <!-- 색감·배경 이미지·카드 디자인: css/theme.css / 화면 배치: css/layout.css -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+  <!-- 수채화 느낌 테두리 필터 (css/layout.css의 창틀·좌석에서 사용) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="fx-watercolor" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+  <div id="app">
+
+    <!-- ========== 위: 객차 장면과 대사 ========== -->
+    <section id="scene" class="scene" data-mood="night">
+      <div class="carriage" aria-hidden="true">
+        <div class="ceiling-light"></div>
+        <div class="handles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="windows">
+          <!-- 창밖 풍경: 레이어마다 속도가 달라 원근감이 생김 (그림 파일: assets/scenery/) -->
+          <div class="window"><div class="scenery"><div class="layer hills"></div><div class="layer trees"></div><div class="layer poles"></div><div class="layer trails"></div></div><div class="tunnel"><div class="layer tunnel-lamps"></div></div><div class="platform-view"></div></div>
+          <div class="window"><div class="scenery"><div class="layer hills"></div><div class="layer trees"></div><div class="layer poles"></div><div class="layer trails"></div></div><div class="tunnel"><div class="layer tunnel-lamps"></div></div>
+            <div class="platform-view">
+              <!-- 창밖 인물 그림 (assets/illustrations/에서 교체 가능) -->
+              <img class="figure figure-child" src="assets/illustrations/child.svg" alt="">
+              <img class="figure figure-together" src="assets/illustrations/mother-and-child.svg" alt="">
+            </div>
+          </div>
+          <div class="window"><div class="scenery"><div class="layer hills"></div><div class="layer trees"></div><div class="layer poles"></div><div class="layer trails"></div></div><div class="tunnel"><div class="layer tunnel-lamps"></div></div><div class="platform-view"></div></div>
+        </div>
+        <div class="bench"></div>
+      </div>
+
+      <header class="status-bar">
+        <div class="status-item"><span class="label">현재 정거장</span><span id="st-station" class="value">—</span></div>
+        <div class="status-item"><span class="label">남은 턴</span><span id="st-turns" class="value">—</span></div>
+        <div class="status-item"><span class="label">제출한 조합</span><span id="st-melds" class="value">—</span></div>
+        <button id="btn-rules" class="btn btn-ghost" type="button">규칙</button>
+      </header>
+
+      <div id="dialogue" class="dialogue">
+        <div id="dlg-history" class="dlg-history"></div>
+        <div id="dlg-line" class="dlg-line">
+          <div id="dlg-speaker" class="dlg-speaker"></div>
+          <div id="dlg-text" class="dlg-text"></div>
+        </div>
+        <div id="dlg-extra" class="dlg-extra"></div>
+        <div id="dlg-actions" class="dlg-actions"></div>
+      </div>
+    </section>
+
+    <!-- ========== 아래: 카드 판 ========== -->
+    <section id="table" class="table is-locked">
+      <div class="table-head">
+        <div id="round-name" class="round-name"></div>
+        <div id="prompt" class="prompt"></div>
+      </div>
+
+      <div class="board">
+        <div class="zone zone-open">
+          <div class="zone-label" id="lbl-open">공개 카드</div>
+          <div id="open-cards" class="card-row"></div>
+          <button id="btn-refresh" class="btn btn-small" type="button">공개 카드 교체</button>
+        </div>
+        <div class="zone zone-stock">
+          <div class="zone-label" id="lbl-stock">더미</div>
+          <div id="stock" class="card-row"></div>
+        </div>
+        <div class="zone zone-discard">
+          <div class="zone-label" id="lbl-discard">버린 카드</div>
+          <div id="discard" class="card-row"></div>
+        </div>
+        <div class="zone zone-melds">
+          <div class="zone-label" id="lbl-melds">낸 조합</div>
+          <div id="melds" class="meld-row"></div>
+        </div>
+      </div>
+
+      <div class="hand-wrap">
+        <div class="zone-label" id="lbl-hand">손패</div>
+        <div id="hand" class="hand"></div>
+      </div>
+
+      <div class="table-actions">
+        <span id="action-msg" class="action-msg"></span>
+        <button id="btn-meld" class="btn btn-primary" type="button" disabled>조합 내기</button>
+        <button id="btn-skip" class="btn" type="button">조합 없이 버리기로</button>
+        <button id="btn-discard" class="btn btn-primary" type="button" disabled>이 카드 버리기</button>
+      </div>
+    </section>
+
+    <!-- 규칙 창 -->
+    <div id="rules-modal" class="modal" hidden>
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+        <h2 id="rules-title">카드 규칙</h2>
+        <ul id="rules-list" class="rules-list"></ul>
+        <button id="btn-rules-ok" class="btn btn-primary" type="button">확인했어요</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 순서 중요: 카드 규칙 → 판 상태 → 이야기 데이터 → 화면/진행 -->
+  <!-- 배경음악: js/bgm.js가 끊김 없이 반복 재생합니다. 이 태그는 Web Audio를 못 쓸 때만 쓰는 예비용 -->
+  <audio id="bgm" src="assets/audio/last-train-bgm-train-v2.wav" preload="none" loop></audio>
+
+  <script src="js/bgm.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/round.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
