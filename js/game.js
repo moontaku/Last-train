@@ -231,9 +231,31 @@
     });
   }
 
+  /* ------------------------------------------------------------ 단서 기록 (여러 번 플레이해서 모으기) */
+
+  var CLUE_KEY = 'last-train.found-clues.v1';   // 브라우저(localStorage)에 저장하는 이름
+
+  /** 지금까지 찾은 단서 { id: true }. 저장소를 쓸 수 없으면 빈 기록으로 진행 */
+  function loadFoundClues() {
+    try { return JSON.parse(window.localStorage.getItem(CLUE_KEY)) || {}; } catch (e) { return {}; }
+  }
+
+  /** 이번 판에서 찾은 단서를 기록에 더하고, 더해진 전체 기록을 돌려줌 */
+  function recordClues() {
+    var found = loadFoundClues();
+    S.clues.forEach(function (c) { if (matches(c.when)) found[c.id] = true; });
+    try { window.localStorage.setItem(CLUE_KEY, JSON.stringify(found)); } catch (e) { /* 저장 실패해도 진행 */ }
+    return found;
+  }
+
+  function allCluesFound(found) {
+    return S.clues.every(function (c) { return found[c.id]; });
+  }
+
   function showFinalChoice() {
     state.mode = 'choice';
     renderTable();
+    recordClues();
     renderClues();
     el.actions.innerHTML = '';
     S.final.choices.forEach(function (c) {
@@ -244,17 +266,30 @@
   function renderClues() {
     var box = document.createElement('div');
     box.className = 'clues';
+    var found = loadFoundClues();
+    var total = S.clues.length;
+    var count = S.clues.filter(function (c) { return found[c.id]; }).length;
     var h = document.createElement('div');
     h.className = 'clues-title';
-    h.textContent = UI.cluesTitle;
+    h.innerHTML = '<span></span><span class="clues-count"></span>';
+    h.firstChild.textContent = UI.cluesTitle;
+    h.lastChild.textContent = UI.clueCount + ' ' + count + ' / ' + total;
     box.appendChild(h);
     S.clues.forEach(function (c) {
-      var got = matches(c.when);
+      // 이번 판에서 찾음 / 이전 플레이에서 찾음 / 아직 못 찾음(열리는 방법 안내)
+      var now = matches(c.when);
+      var kind = now ? 'is-got' : (found[c.id] ? 'is-past' : 'is-missed');
       var item = document.createElement('div');
-      item.className = 'clue ' + (got ? 'is-got' : 'is-missed');
+      item.className = 'clue ' + kind;
       item.innerHTML = '<b></b><span></span>';
-      item.querySelector('b').textContent = got ? c.title : UI.clueMissing;
-      item.querySelector('span').textContent = got ? c.text : '……';
+      item.querySelector('b').textContent = kind === 'is-missed' ? UI.clueMissing : c.title;
+      item.querySelector('span').textContent = kind === 'is-missed' ? c.hint : c.text;
+      if (kind === 'is-past') {
+        var tag = document.createElement('em');
+        tag.className = 'clue-tag';
+        tag.textContent = UI.cluePastTag;
+        item.querySelector('b').appendChild(tag);
+      }
       box.appendChild(item);
     });
     el.extra.innerHTML = '';
@@ -273,7 +308,17 @@
       el.line.className = 'dlg-line is-title';
       el.speaker.textContent = UI.endingLabel;
       el.text.textContent = ending.title;
+      var found = recordClues();
       renderClues();
+      // 단서 네 개를 모두 모았으면 보상 문장을 단서 목록 위에 덧붙임
+      if (allCluesFound(found) && S.cluesComplete) {
+        var bonus = document.createElement('div');
+        bonus.className = 'ending-bonus';
+        bonus.innerHTML = '<b></b><p></p>';
+        bonus.firstChild.textContent = S.cluesComplete.title;
+        bonus.lastChild.textContent = S.cluesComplete.text;
+        el.extra.insertBefore(bonus, el.extra.firstChild);
+      }
       if (ending.epilogue) {
         var ep = document.createElement('p');
         ep.className = 'ending-epilogue';

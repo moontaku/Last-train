@@ -440,12 +440,29 @@ body {
 
 /* 단서 */
 .clues { margin-top: .8rem; padding-top: .7rem; border-top: 1px dashed rgba(255, 255, 255, .15); }
-.clues-title { font-size: .8rem; color: var(--ink-dim); margin-bottom: .35rem; letter-spacing: .08em; }
+.clues-title { display: flex; justify-content: space-between; gap: 1em; font-size: .8rem; color: var(--ink-dim); margin-bottom: .35rem; letter-spacing: .08em; }
+.clues-count { color: var(--window-frame); font-variant-numeric: tabular-nums; }
 .clue { display: flex; gap: .7em; font-size: .88rem; padding: .15rem 0; }
 .clue b { flex: 0 0 9.5em; color: var(--accent); font-family: var(--font-ui); }
 .clue span { font-family: var(--font-story); }
-.clue.is-missed { opacity: .4; }
+/* 이전 플레이에서 찾은 단서: 내용은 보이되 이번 판 단서보다 한 단계 흐리게 */
+.clue.is-past { opacity: .72; }
+.clue.is-past b { color: var(--window-frame); }
+.clue-tag { display: block; font-style: normal; font-size: .7rem; font-weight: 400; color: var(--ink-dim); letter-spacing: .06em; }
+/* 아직 못 찾은 단서: 여는 방법 안내 */
+.clue.is-missed { opacity: .55; }
 .clue.is-missed b { color: var(--ink-dim); font-weight: 400; }
+.clue.is-missed span { font-family: var(--font-ui); font-size: .82rem; }
+
+/* 단서를 모두 모았을 때 엔딩에 덧붙는 문장 */
+.ending-bonus {
+  margin: 0 auto 1rem; max-width: 34em; padding: .8rem 1.1rem;
+  text-align: center;
+  border: 1px solid rgba(214, 166, 122, .45); border-radius: 10px;
+  background: rgba(214, 166, 122, .07);
+}
+.ending-bonus b { display: block; font-family: var(--font-ui); font-size: .78rem; font-weight: 600; letter-spacing: .12em; color: var(--window-frame); margin-bottom: .35rem; }
+.ending-bonus p { margin: 0; font-family: var(--font-story); line-height: var(--line-height); color: var(--line-ink); }
 
 /* =====================================================================
    카드 판
