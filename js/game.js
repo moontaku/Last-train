@@ -8,7 +8,7 @@
   var $ = function (id) { return document.getElementById(id); };
 
   var el = {
-    app: $('app'), scene: $('scene'), table: $('table'),
+    app: $('app'), scene: $('scene'), table: $('table'), dialogue: $('dialogue'),
     station: $('st-station'), turns: $('st-turns'), meldCount: $('st-melds'),
     history: $('dlg-history'), speaker: $('dlg-speaker'), text: $('dlg-text'), line: $('dlg-line'),
     extra: $('dlg-extra'), actions: $('dlg-actions'),
@@ -32,7 +32,8 @@
     discardId: null,      // 버리려고 고른 카드 id
     story: null,          // { lines, index, done }
     rulesSeen: false,
-    busy: false           // 카드 이동 모션 중이면 true: 모든 카드 입력을 무시
+    busy: false,          // 카드 이동 모션 중이면 true: 모든 카드 입력을 무시
+    fading: false         // 종점 엔딩에서 대사가 사라지는 중이면 true: '다음' 입력을 무시
   };
 
   /* ------------------------------------------------------------ 공통 */
@@ -117,12 +118,39 @@
     el.actions.appendChild(button(UI.next, 'btn-primary', advanceStory));
   }
 
+  var SOLO_FADE_MS = 650;   // 종점 엔딩 마지막 구간: 지금 대사가 사라지는 시간 (css의 .dialogue.is-leaving과 맞춤)
+
   function advanceStory() {
-    if (state.mode !== 'story' || !state.story) return;
+    if (state.mode !== 'story' || !state.story || state.fading) return;
     if (window.BGM) window.BGM.start();   // 처음 '다음'에서 배경음악 시작 (이미 재생 중이면 그대로 이어짐)
     var st = state.story;
+    var next = st.lines[st.index + 1];
+    // 마지막 대사 구간에 들어갈 때·그 안에서 넘길 때·마지막 대사를 넘길 때는
+    // 지금 대사를 먼저 부드럽게 지운 뒤 다음 장면을 띄움 (화면이 툭 바뀌지 않게)
+    var smooth = el.app.classList.contains('is-solo') || (next && next.solo);
+    if (smooth && !(reduceMotion && reduceMotion.matches)) {
+      state.fading = true;
+      el.dialogue.classList.add('is-leaving');
+      setTimeout(function () {
+        state.fading = false;
+        el.dialogue.classList.remove('is-leaving');
+        stepStory();
+      }, SOLO_FADE_MS);
+      return;
+    }
+    stepStory();
+  }
+
+  function stepStory() {
+    var st = state.story;
+    if (!st) return;
     st.index += 1;
-    if (st.index < st.lines.length) { showLine(st.lines[st.index]); return; }
+    if (st.index < st.lines.length) {
+      showLine(st.lines[st.index]);
+      // 마지막 대사 구간: '다음' 버튼도 대사를 따라 조금 늦게 나타남
+      if (st.lines[st.index].solo) { el.actions.classList.remove('appear'); void el.actions.offsetWidth; el.actions.classList.add('appear'); }
+      return;
+    }
     finishStory();
   }
 
@@ -131,6 +159,7 @@
     var done = state.story && state.story.done;
     state.story = null;
     el.actions.innerHTML = '';
+    el.actions.classList.remove('appear');
     if (done) done();
   }
 

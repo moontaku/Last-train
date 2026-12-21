@@ -35,8 +35,17 @@
           </div>
           <div class="window"><div class="scenery"><div class="layer hills"></div><div class="layer trees"></div><div class="layer poles"></div><div class="layer trails"></div></div><div class="tunnel"><div class="layer tunnel-lamps"></div></div><div class="platform-view"></div></div>
         </div>
+        <!-- 종점 엔딩에서 객차가 길어질 때만 보이는 벽 장식 -->
+        <div class="sill"></div>
+        <div class="route-map">
+          <span class="rm-stop is-past">가람</span><span class="rm-stop is-past">솔내</span><span class="rm-stop is-closed">은하</span><span class="rm-stop is-here">별무리<small>종점</small></span>
+        </div>
+        <div class="wainscot"></div>
         <div class="bench"></div>
       </div>
+
+      <!-- 종점 엔딩 마지막 대사: 대사 뒤부터 화면 아래까지 보라 → 짙은 남색으로 어둡게 -->
+      <div class="dusk" aria-hidden="true"></div>
 
       <header class="status-bar">
         <div class="status-item"><span class="label">현재 정거장</span><span id="st-station" class="value">—</span></div>
